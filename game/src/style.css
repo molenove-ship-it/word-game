@@ -1,0 +1,240 @@
+/* VOWEL HEIST — a dark vault theme: deep ink, gold, cream type. The stage is
+   a fixed 1280x720 area; main.js scales it to the window. No web fonts, no
+   images: every visual is CSS and text, so the game loads with no network. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0e0a18;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #f4efe4;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  margin: 0 auto;
+  background:
+    radial-gradient(900px 500px at 50% -10%, #2c2145 0%, #171226 55%, #120d1e 100%);
+  overflow: hidden;
+  transform-origin: top center;
+  user-select: none;
+}
+
+.hidden { display: none !important; }
+
+/* ---- HUD ---- */
+.hud {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 28px 10px;
+}
+.hud-dim { opacity: 0.35; }
+.hud-brand {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #f5c542;
+}
+.hud-item {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #f4efe4;
+  background: #221a35;
+  border: 1px solid #3a2f5c;
+  border-radius: 8px;
+  padding: 6px 14px;
+}
+.hud-time { margin-left: auto; }
+.hud-time.urgent {
+  color: #ff8a80;
+  border-color: #e5534b;
+  animation: pulse 0.8s infinite;
+}
+@keyframes pulse { 50% { opacity: 0.55; } }
+.hud-score { color: #f5c542; }
+.hud-streak.hot { color: #58d68d; border-color: #58d68d; }
+.vault {
+  height: 8px;
+  margin: 0 28px 6px;
+  background: #221a35;
+  border: 1px solid #3a2f5c;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.vault-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #f5c542, #e8a33d);
+  transition: width 0.2s linear;
+}
+.vault-fill.urgent { background: linear-gradient(90deg, #e5534b, #ff8a80); }
+
+/* ---- shared screens ---- */
+.screen { padding: 8px 64px 0; text-align: center; }
+.eyebrow {
+  margin: 6px 0 2px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #a89fc0;
+}
+.btn {
+  font: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #f4efe4;
+  background: #2c2444;
+  border: 2px solid #4a3f6e;
+  border-radius: 10px;
+  padding: 12px 22px;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) { border-color: #f5c542; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn-gold {
+  background: #f5c542;
+  border-color: #f5c542;
+  color: #171226;
+}
+.btn-gold:hover:not(:disabled) { background: #ffd95e; border-color: #ffd95e; }
+.btn-big { font-size: 22px; padding: 16px 40px; margin-top: 18px; }
+.best-line { margin: 14px 0 0; font-size: 16px; font-weight: 700; color: #a89fc0; letter-spacing: 1px; }
+
+/* ---- title ---- */
+.title {
+  margin: 0;
+  font-size: 84px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  line-height: 1;
+  color: #f5c542;
+  text-shadow: 0 4px 0 #7a5c14, 0 10px 28px rgba(0, 0, 0, 0.6);
+}
+.story {
+  max-width: 880px;
+  margin: 12px auto 0;
+  font-size: 19px;
+  line-height: 1.45;
+  color: #e8e2d2;
+}
+.howto {
+  max-width: 880px;
+  margin: 16px auto 0;
+  text-align: left;
+  background: #221a35;
+  border: 1px solid #3a2f5c;
+  border-radius: 14px;
+  padding: 14px 26px 16px;
+}
+.howto h2 { margin: 0 0 6px; font-size: 17px; letter-spacing: 3px; color: #f5c542; }
+.steps { margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.5; }
+.steps li { margin: 3px 0; }
+.steps strong { color: #f5c542; }
+.twist { margin: 10px 0 0; font-size: 16px; line-height: 1.45; color: #e8e2d2; }
+.twist strong { color: #58d68d; }
+.controls { margin: 8px 0 0; font-size: 15px; line-height: 1.4; color: #a89fc0; }
+.controls strong { color: #f4efe4; }
+
+/* ---- play ---- */
+.clue {
+  margin: 26px auto 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #e8e2d2;
+}
+.word-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 26px 0 0;
+  min-height: 84px;
+}
+.letter-tile {
+  width: 76px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  font-weight: 900;
+  border-radius: 12px;
+  background: #2c2444;
+  border: 3px solid #4a3f6e;
+  color: #f4efe4;
+  cursor: default;
+}
+.letter-tile.given { background: #3a2f5c; border-color: #5b4c86; }
+.letter-tile.blank { border-style: dashed; border-color: #a8873a; color: #6f648f; cursor: pointer; }
+.letter-tile.blank.selected { border-color: #f5c542; box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.35); }
+.letter-tile.blank.placed { border-style: solid; border-color: #f5c542; color: #f5c542; }
+.letter-tile.blank.locked { border-style: solid; border-color: #58d68d; color: #58d68d; background: #1d3a2a; }
+.tray-label { margin: 30px 0 10px; font-size: 15px; font-weight: 700; letter-spacing: 2px; color: #a89fc0; }
+.tray { display: flex; justify-content: center; gap: 14px; }
+.vowel-tile {
+  width: 78px;
+  height: 78px;
+  font: inherit;
+  font-size: 44px;
+  font-weight: 900;
+  color: #171226;
+  background: #f5c542;
+  border: 3px solid #d9a92e;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #7a5c14;
+}
+.vowel-tile:hover { background: #ffd95e; }
+.vowel-tile:active { transform: translateY(3px); box-shadow: 0 2px 0 #7a5c14; }
+.actions { display: flex; justify-content: center; gap: 14px; margin-top: 28px; }
+.btn.ready { box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.45); }
+.message { min-height: 30px; margin: 18px 0 0; font-size: 21px; font-weight: 700; }
+.message-good { color: #58d68d; }
+.message-bad { color: #ff8a80; }
+.message-info { color: #a89fc0; }
+.award {
+  display: inline-flex;
+  gap: 16px;
+  align-items: baseline;
+  margin-top: 4px;
+  background: #1d3a2a;
+  border: 1px solid #58d68d;
+  border-radius: 10px;
+  padding: 8px 18px;
+  font-size: 18px;
+}
+.award-word { font-weight: 900; letter-spacing: 1px; color: #58d68d; }
+.award-parts { color: #e8e2d2; }
+.award-total { font-weight: 900; font-size: 24px; color: #f5c542; }
+
+/* ---- pause / over ---- */
+.pause-title, .over-title {
+  margin: 90px 0 0;
+  font-size: 72px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  color: #f5c542;
+}
+.pause-note { font-size: 20px; color: #a89fc0; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  max-width: 860px;
+  margin: 26px auto 0;
+}
+.stat {
+  background: #221a35;
+  border: 1px solid #3a2f5c;
+  border-radius: 12px;
+  padding: 16px 10px 14px;
+}
+.stat-label { font-size: 14px; font-weight: 700; letter-spacing: 2px; color: #a89fc0; }
+.stat-value { margin-top: 6px; font-size: 34px; font-weight: 900; color: #f4efe4; }
